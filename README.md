@@ -103,6 +103,22 @@ http://localhost:8080/swagger-ui/index.html
 
 ---
 
+## Data dump
+
+Sample scraped data is available in:
+
+data/vacancies.csv
+
+---
+
+## Data collection logs
+
+Logs of the parsing process are available in:
+
+data/parsing-log.csv
+
+---
+
 ## Notes
 
 * Data is automatically fetched and stored on application startup
