@@ -3,10 +3,12 @@ package com.example.vacancyscraper.init;
 import com.example.vacancyscraper.repository.VacancyRepository;
 import com.example.vacancyscraper.service.VacancyService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.jspecify.annotations.NonNull;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
+@Slf4j
 @Component
 @RequiredArgsConstructor
 public class DataInitializer implements CommandLineRunner {
@@ -16,11 +18,26 @@ public class DataInitializer implements CommandLineRunner {
 
     @Override
     public void run(String @NonNull ... args) {
-        if (vacancyRepository.count() == 0) {
-            System.out.println("Initial data loading...");
-            vacancyService.fetchAndSaveVacancies();
+        long start = System.currentTimeMillis();
+        long count = vacancyRepository.count();
+
+        if (count == 0) {
+            log.info("Initial data loading started");
+
+            try {
+                vacancyService.fetchAndSaveVacancies();
+                long duration = System.currentTimeMillis() - start;
+                long newCount = vacancyRepository.count();
+
+                log.info("Initial data loading finished | totalVacancies={} | took={} ms",
+                        newCount,
+                        duration);
+
+            } catch (Exception e) {
+                log.warn("Scheduler failed", e);
+            }
         } else {
-            System.out.println("Data already exists, skipping init.");
+            log.info("Data already exists ({} records), skipping initialization.", count);
         }
     }
 }

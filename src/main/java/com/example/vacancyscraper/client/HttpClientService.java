@@ -30,10 +30,10 @@ public class HttpClientService {
                 .url(url)
                 .post(body)
                 .header("User-Agent", "Mozilla/5.0")
-//                .header("Content-Type", "application/json")
-//                .header("Accept", "application/json")
-//                .header("Origin", "https://jobs.techstars.com")
-//                .header("Referer", "https://jobs.techstars.com/jobs")
+                .header("Content-Type", "application/json")
+                .header("Accept", "application/json")
+                .header("Origin", "https://jobs.techstars.com")
+                .header("Referer", "https://jobs.techstars.com/jobs")
                 .build();
 
         long start = System.currentTimeMillis();
@@ -50,7 +50,9 @@ public class HttpClientService {
 
             return Objects.requireNonNull(response.body()).string();
         } catch (IOException e) {
-            log.warn("HTTP request failed: {}", url, e);
+            long duration = System.currentTimeMillis() - start;
+
+            log.warn("HTTP request failed in {} ms: {}",duration, url, e);
             throw new RuntimeException(e);
         }
     }

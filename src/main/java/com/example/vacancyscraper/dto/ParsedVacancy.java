@@ -1,12 +1,20 @@
 package com.example.vacancyscraper.dto;
 
+import lombok.Builder;
+
+import java.math.BigDecimal;
 import java.util.Set;
 
+@Builder
 public record ParsedVacancy(
         String title,
         String company,
         String location,
         String externalUrl,
         String internalUrl,
-        Set<String> tags
+        String workMode,
+        BigDecimal salaryMin,
+        BigDecimal salaryMax,
+        Set<String> tags,
+        Set<String> skills
 ) {}
