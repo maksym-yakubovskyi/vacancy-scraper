@@ -1,10 +1,13 @@
 package com.example.vacancyscraper.scheduler;
 
+import com.example.vacancyscraper.integration.google.GoogleSheetsService;
 import com.example.vacancyscraper.service.VacancyService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
+
+import java.time.LocalDateTime;
 
 @Slf4j
 @Component
@@ -12,20 +15,23 @@ import org.springframework.stereotype.Component;
 public class VacancyScheduler {
 
     private final VacancyService service;
+    private final GoogleSheetsService sheetsService;
 
     @Scheduled(fixedDelay = 3600000)
     public void update() {
 
-        long start = System.currentTimeMillis();
+        LocalDateTime start = LocalDateTime.now();
 
         log.info("Scheduler started");
 
         try {
-            service.fetchAndSaveVacancies();
+            int result = service.fetchAndSaveVacancies();
 
-            long duration = System.currentTimeMillis() - start;
+            LocalDateTime end = LocalDateTime.now();
 
-            log.info("Scheduler finished | took={} ms", duration);
+            sheetsService.logScraping(start, end, result);
+
+            log.info("Scheduler finished");
 
         } catch (Exception e) {
             log.warn("Scheduler failed", e);

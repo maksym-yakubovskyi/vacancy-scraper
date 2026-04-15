@@ -113,9 +113,15 @@ data/vacancies.csv
 
 ## Data collection logs
 
-Logs of the parsing process are available in:
+Logs of the data retrieval (scraping) process are recorded in a Google Sheet:
 
-data/parsing-log.csv
+[Google Sheets](https://docs.google.com/spreadsheets/d/1O7u49U7nJhdsJQRff-DYwnQct7vKee1uPfsAklMSOFw/edit?usp=sharing)
+
+Each entry includes:
+
+- Start time of the scraping process
+- End time of the scraping process
+- Number of vacancies retrieved
 
 ---
 
