@@ -26,7 +26,7 @@ public class VacancyService {
     private final VacancyBatchService batchService;
 
     @Transactional
-    public void fetchAndSaveVacancies() {
+    public int fetchAndSaveVacancies() {
         long start = System.currentTimeMillis();
 
         long beforeCount = vacancyRepository.count();
@@ -71,5 +71,7 @@ public class VacancyService {
             log.error("Vacancy sync failed", e);
             throw e;
         }
+
+        return actualLinks.size();
     }
 }

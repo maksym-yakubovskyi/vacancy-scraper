@@ -11,3 +11,8 @@ spring:
   jpa:
     hibernate:
       ddl-auto: update
+
+app:
+  google:
+    sheets:
+      spreadsheet-id: ${GOOGLE_SHEETS_SPREADSHEET_ID}
